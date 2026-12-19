@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '@/data/portfolio'
+import { cn } from '@/lib/cn'
 import { Section } from './ui/Section'
 import { Ghost, GhostLine } from './ui/Ghost'
 import { ProjectModal } from './ui/ProjectModal'
@@ -166,7 +167,12 @@ export function Projects() {
         <div className="space-y-6">
           {featured ? <FeaturedCard project={featured} onOpen={open} /> : null}
           {rest.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={cn(
+                'grid gap-6 sm:grid-cols-2',
+                rest.length > 2 && 'lg:grid-cols-3',
+              )}
+            >
               {rest.map((project) => (
                 <ProjectCard key={project.slug} project={project} onOpen={open} />
               ))}

@@ -1,6 +1,5 @@
 import { facts, site } from '@/data/portfolio'
 import { Section } from './ui/Section'
-import { Ghost, GhostLine } from './ui/Ghost'
 
 export function About() {
   return (
@@ -15,25 +14,47 @@ export function About() {
       }
     >
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
-          <Ghost label="Portrait" className="aspect-[4/5] w-full">
-            <div className="grid h-full place-items-center">
-              <span className="font-display text-7xl text-white/[0.06]">{site.monogram}</span>
-            </div>
-          </Ghost>
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-hairline bg-panel/40">
+          {site.photo ? (
+            <img
+              src={site.photo}
+              alt={`Portrait of ${site.name}`}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(37,99,235,0.35),transparent_60%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-16 -right-10 h-56 w-56 rounded-full bg-sapphire/25 blur-[80px]"
+              />
+              <div aria-hidden="true" className="noise absolute inset-0 opacity-[0.05]" />
+              <div className="relative flex h-full flex-col items-center justify-center gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-glacier/70">
+                  {site.brand}
+                </span>
+                <span className="font-display text-[7rem] leading-none text-chalk">
+                  {site.monogram}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-mist">
+                  {site.location}
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="absolute inset-3 rounded-xl border border-white/[0.06]"
+              />
+            </>
+          )}
         </div>
 
         <div>
-          <p className="max-w-prose text-pretty leading-relaxed text-mist">
-            Two or three sentences about who you are, what you study, and the kind of problems you
-            like to solve.
+          <p className="max-w-prose text-pretty leading-relaxed text-mist sm:text-lg">
+            {site.bio}
           </p>
-
-          <div className="mt-6 max-w-prose space-y-3" aria-hidden="true">
-            <GhostLine className="w-full" />
-            <GhostLine className="w-11/12" />
-            <GhostLine className="w-3/4" />
-          </div>
 
           <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline">
             {facts.map((fact) => (

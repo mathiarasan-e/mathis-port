@@ -26,7 +26,15 @@ export function Hero() {
           </h1>
         </Reveal>
 
-        <Reveal delay={0.16}>
+        {site.role ? (
+          <Reveal delay={0.13}>
+            <p className="mt-6 font-mono text-xs uppercase tracking-[0.32em] text-glacier/90">
+              {site.role}
+            </p>
+          </Reveal>
+        ) : null}
+
+        <Reveal delay={0.18}>
           <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-mist sm:text-xl">
             {site.tagline || (
               <span className="text-mist/60">
