@@ -116,19 +116,44 @@ export const projects: Project[] = [
     slug: 'dermavision-ai',
     title: 'DermaVision AI',
     tagline:
-      'Computer-vision skin analysis — multi-angle facial capture, routine recommendations, and progress tracking over time.',
+      'A browser-based three-angle face scan that turns a validated front capture into experimental skin-texture insights and product recommendations.',
     description:
-      'A web-based skin analysis concept that uses multi-angle facial image capture and computer vision to identify visible skin concerns, generate personalised routine recommendations, and track changes over time through periodic image comparisons.',
+      'A web app that uses MediaPipe Face Landmarker in the browser to track a 478-point face mesh and guide a three-angle scan (front, left, right). The front capture is sent to a Flask + OpenCV backend that checks image quality — exposure, lighting, blur — and computes an experimental skin-texture signal with tailored product recommendations.',
     year: '2026',
     role: 'AI & Computer Vision',
-    stack: ['Python', 'OpenCV', 'Computer Vision', 'Web Technologies'],
+    stack: ['Python', 'Flask', 'OpenCV', 'MediaPipe', 'Web Technologies'],
     highlights: [
-      'Multi-angle facial image capture pipeline to capture consistent views of the skin',
-      'Identifies visible skin concerns and generates tailored routine recommendations',
-      'Tracks changes over time through periodic image comparisons',
+      'Guides a three-angle (front · left · right) scan using a 478-point face mesh tracked live in the browser',
+      'Server-side OpenCV pipeline rejects blurry, poorly lit, or unevenly exposed captures before analysis',
+      'Computes an experimental skin-texture signal and serves product recommendations',
+      'Deployed on Zoho Catalyst AppSail as an HTTPS demo usable from phone or desktop',
     ],
-    links: {},
+    links: {
+      live: 'https://dermavisionai-50047975474.development.catalystappsail.in',
+      code: 'https://github.com/mathiarasan-e/dermavisionai',
+    },
     featured: true,
+  },
+  {
+    slug: 'lexforge',
+    title: 'LexForge',
+    tagline:
+      'Evidence-first regulatory conflict intelligence — proves cross-border data-rule conflicts with verbatim statutory text and proposes controls that survive regulatory change.',
+    description:
+      'A hackathon prototype that detects conflicts between cross-border data rules across India, the EU, Singapore, and the US, proves each finding with verbatim statutory text, and proposes technical controls linked to the findings they close. Built with a Flask API, a curated JSON statute corpus, deterministic conflict logic, and an optional Groq narrative layer that can explain but never invent a citation.',
+    year: '2026',
+    role: 'Full-Stack & AI',
+    stack: ['Python', 'Flask', 'Groq', 'Vanilla JS', 'Zoho Catalyst AppSail'],
+    highlights: [
+      'Returns 6 findings across four jurisdictions — including 3 high-severity conflicts — each backed by verbatim evidence',
+      'Deterministic signal extraction and obligation-pair rules keep verdicts reproducible; the LLM layer can reason but cannot add a statute',
+      'Amendment simulator re-runs the conflict matrix when a regulation changes and flags controls that no longer hold',
+      'Hardened with strict CSP headers, same-origin CORS, rate limiting, and input caps',
+    ],
+    links: {
+      live: 'https://lexforgeapi-50048538312.development.catalystappsail.in',
+      code: 'https://github.com/mathiarasan-e/lexforge',
+    },
   },
   {
     slug: 'college-attendance',
@@ -155,9 +180,9 @@ export const skills: SkillGroup[] = [
   { title: 'Languages', items: ['Python', 'C', 'Java', 'Dart', 'JavaScript', 'HTML', 'CSS'] },
   {
     title: 'Frameworks & AI',
-    items: ['FastAPI', 'Flutter', 'OpenCV', 'Computer Vision', 'AI/ML Fundamentals'],
+    items: ['FastAPI', 'Flask', 'Flutter', 'OpenCV', 'MediaPipe', 'Groq', 'Computer Vision', 'AI/ML Fundamentals'],
   },
-  { title: 'Data & Tools', items: ['PostgreSQL', 'Git', 'GitHub', 'VS Code'] },
+  { title: 'Data & Tools', items: ['PostgreSQL', 'Git', 'GitHub', 'VS Code', 'Zoho Catalyst'] },
 ]
 
 export type Highlight = { kicker: string; title: string; body: string }
