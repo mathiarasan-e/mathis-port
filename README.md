@@ -61,7 +61,28 @@ Defined in `src/index.css` under `@theme` (Tailwind v4 CSS-first config):
 - `chalk #f5f7fa`, `mist #8a94a6`
 - Fonts: Instrument Serif (display), Inter (body), JetBrains Mono (labels)
 
-## Deploying
+## Deployment
 
-The build is a static site in `dist/` — drop it on Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
-No base path is configured, so root-domain hosting works out of the box.
+| | |
+| --- | --- |
+| **GitHub** | https://github.com/mathiarasan-e/mathis-port |
+| **Live (Catalyst Slate)** | https://mathis-port-lonaqmxo.onslate.in |
+| **Catalyst project** | `Mathi-Portfolio` (`101881000000117001`), Development environment |
+
+The site is hosted on **Zoho Catalyst Slate**. Catalyst config lives in the repo:
+`catalyst.json` (links the app to the Catalyst project), `.catalyst/slate-config.toml`
+(framework, build command, build path), and `cli-config.json` (local dev command).
+
+To publish changes after editing content:
+
+```bash
+cmd /c "npm run build"
+cmd /c "catalyst deploy slate mathis-port -m "update content" -ni"
+```
+
+Catalyst rebuilds the app on its side from the pushed source, so make sure changes are
+committed and pushed to GitHub as well.
+
+> `.catalystrc` is local CLI state (project selection for this folder) and is gitignored.
+> `catalyst.json` stores the absolute path of this folder; on a different machine,
+> re-run `catalyst slate:link` or update the `source` path.
