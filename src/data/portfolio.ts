@@ -16,7 +16,8 @@ export const site = {
   status: '1st year CSE student · Open to opportunities',
   location: 'Sriperumbudur, Chennai',
   email: 'mathiarasan.e08@gmail.com',
-  resumeUrl: '',
+  resumeUrl: '/resume.png',
+  resumeImage: '/resume.png', // shown in the About card when no photo is set
   photo: '', // e.g. '/me.jpg' — put the image in the public/ folder
   bio: "First-year Computer Science and Engineering undergraduate at Sri Venkateswara College of Engineering, drawn to artificial intelligence, machine learning, and computer vision. I like turning ideas into working prototypes — a computer-vision skin analysis concept, a full-stack attendance platform — and I'm always picking up whatever tools the problem calls for, from Python and OpenCV to FastAPI, Flutter, and Dart.",
 }
